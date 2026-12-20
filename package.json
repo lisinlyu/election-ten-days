@@ -1,0 +1,15 @@
+{
+  "name": "election-ten-days",
+  "version": "2.0.0",
+  "private": true,
+  "description": "選前十日－選舉策略與民主議題模擬遊戲",
+  "main": "server.js",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "license": "UNLICENSED"
+}

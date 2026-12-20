@@ -1,0 +1,769 @@
+{
+  "method": "所有 21 項皆已本機下載、音量處理並以 FFmpeg 完整解碼及量測；本個人用 ZIP 全數收錄。未完成逐首人工聽測。",
+  "assets": [
+    {
+      "file": "bgm_final_days.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 115.252245,
+        "sizeBytes": 3689224,
+        "sha256": "786315829ef009210409aa8cad758f03695aed2c577f096554485c7cc9f74714",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 115.252245,
+        "sizeBytes": 2554778,
+        "sha256": "01dd687e6263a60013b7164bd2d8864e4c1b2f3827c48febf82371e8eb38a404",
+        "decode": "passed",
+        "samplePeakDBFS": -2.46,
+        "activeRMSDBFS": -19.179,
+        "integratedLUFS": "-18.00",
+        "truePeakDBTP": "-2.43"
+      },
+      "processing": {
+        "method": "two-pass loudnorm",
+        "targetLUFS": -18,
+        "ceilingDBTP": -2,
+        "measurementBefore": {
+          "input_i": "-15.29",
+          "input_tp": "0.14",
+          "input_lra": "4.10",
+          "input_thresh": "-25.29",
+          "output_i": "-17.86",
+          "output_tp": "-2.00",
+          "output_lra": "4.20",
+          "output_thresh": "-27.86",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.14"
+        }
+      },
+      "filter": "loudnorm=I=-18:TP=-2:LRA=11:measured_I=-15.29:measured_TP=0.14:measured_LRA=4.10:measured_thresh=-25.29:offset=-0.14:linear=true",
+      "includedInZip": true,
+      "loopCheck": {
+        "officialLoopVersion": true,
+        "first20msRMSDBFS": -104.339,
+        "last20msRMSDBFS": -75.536,
+        "boundaryMaxStep": 2.2723572783434065e-06,
+        "seamlessVerified": false,
+        "note": "Official loop track; decoded boundary measured only. MP3/Web Audio decoding and musical seam require listening in target browser; no seamless guarantee."
+      }
+    },
+    {
+      "file": "bgm_main.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 72.515918,
+        "sizeBytes": 2321661,
+        "sha256": "e81c07988f42c4c1b573ce5d5d1e194fcc69456e43333de5ad396e611b89f171",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 72.515918,
+        "sizeBytes": 1859686,
+        "sha256": "c343ddfd1ce67eb44b8fa6128a02803b407ffb9d0895bde9d3da85f002b08ffc",
+        "decode": "passed",
+        "samplePeakDBFS": -4.038,
+        "activeRMSDBFS": -18.471,
+        "integratedLUFS": "-18.01",
+        "truePeakDBTP": "-3.92"
+      },
+      "processing": {
+        "method": "two-pass loudnorm",
+        "targetLUFS": -18,
+        "ceilingDBTP": -2,
+        "measurementBefore": {
+          "input_i": "-13.41",
+          "input_tp": "0.70",
+          "input_lra": "9.10",
+          "input_thresh": "-23.49",
+          "output_i": "-17.78",
+          "output_tp": "-2.16",
+          "output_lra": "4.80",
+          "output_thresh": "-27.82",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.22"
+        }
+      },
+      "filter": "loudnorm=I=-18:TP=-2:LRA=11:measured_I=-13.41:measured_TP=0.70:measured_LRA=9.10:measured_thresh=-23.49:offset=-0.22:linear=true",
+      "includedInZip": true,
+      "loopCheck": {
+        "officialLoopVersion": true,
+        "first20msRMSDBFS": -103.654,
+        "last20msRMSDBFS": -114.365,
+        "boundaryMaxStep": 0.0,
+        "seamlessVerified": false,
+        "note": "Official loop track; decoded boundary measured only. MP3/Web Audio decoding and musical seam require listening in target browser; no seamless guarantee."
+      }
+    },
+    {
+      "file": "card_disabled.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.161655,
+        "sizeBytes": 7373,
+        "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.161655,
+        "sizeBytes": 7402,
+        "sha256": "80a57d5cc1568a6e859cf9b26b7d507ac4fc969a31c035da2757550e667b5042",
+        "decode": "passed",
+        "samplePeakDBFS": -3.448,
+        "activeRMSDBFS": -21.033,
+        "integratedLUFS": "-inf",
+        "truePeakDBTP": "-1.91"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -1.6968,
+        "codecOvershootCorrectionDB": -0.55
+      },
+      "filter": "volume=-1.696754dB,volume=-0.55dB",
+      "includedInZip": true
+    },
+    {
+      "file": "card_draw.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.720816,
+        "sizeBytes": 12489,
+        "sha256": "7a9758ccad8899baef1b9f60b4064e4baa724a548293832fdaea07e6e07e638d",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.717914,
+        "sizeBytes": 22140,
+        "sha256": "53d8eb394d470d9750efceea8cc7675baabdba136954d284d71bda89ca45f304",
+        "decode": "passed",
+        "samplePeakDBFS": -2.555,
+        "activeRMSDBFS": -23.369,
+        "integratedLUFS": "-20.71",
+        "truePeakDBTP": "-2.52"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -1.6682
+      },
+      "filter": "volume=-1.668155dB",
+      "includedInZip": true
+    },
+    {
+      "file": "card_place.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.689116,
+        "sizeBytes": 9624,
+        "sha256": "d8f26c33a665dcbdcc6f632f6050bc9dd548feb0d4942d4547615926d3926810",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.686213,
+        "sizeBytes": 14652,
+        "sha256": "58d67bc7c56ed0e6e394fd59c87c2370596ed9c331aa9a0c230a657bc676c9cf",
+        "decode": "passed",
+        "samplePeakDBFS": -2.523,
+        "activeRMSDBFS": -21.871,
+        "integratedLUFS": "-23.35",
+        "truePeakDBTP": "-2.51"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -1.3874
+      },
+      "filter": "volume=-1.387353dB",
+      "includedInZip": true
+    },
+    {
+      "file": "card_select.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.600771,
+        "sizeBytes": 8833,
+        "sha256": "006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.597868,
+        "sizeBytes": 13187,
+        "sha256": "349a4af4876186ad250d32faaf3ba540307ef83d63f5a224c7ff04511aa85c2e",
+        "decode": "passed",
+        "samplePeakDBFS": -2.465,
+        "activeRMSDBFS": -20.81,
+        "integratedLUFS": "-23.95",
+        "truePeakDBTP": "-2.47"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -1.0096
+      },
+      "filter": "volume=-1.009555dB",
+      "includedInZip": true
+    },
+    {
+      "file": "day_next.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.044354,
+        "sizeBytes": 7315,
+        "sha256": "9581486c4b2bb75e84280597324e9bc844e339969f8d3c9b65d7dc466aea15f3",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.044354,
+        "sizeBytes": 8826,
+        "sha256": "9dd799f57d4c56b50617261cfd7ca6a6bf2e3ef9dbc9d8543ec34aff887ab657",
+        "decode": "passed",
+        "samplePeakDBFS": -2.542,
+        "activeRMSDBFS": -20.861,
+        "integratedLUFS": "-16.72",
+        "truePeakDBTP": "-1.44"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": 4.0889,
+        "codecOvershootCorrectionDB": -0.48
+      },
+      "filter": "volume=4.088860dB,volume=-0.48dB",
+      "includedInZip": true
+    },
+    {
+      "file": "ending_dignified.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 138.057143,
+        "sizeBytes": 2203845,
+        "sha256": "32f3137bb246d028f9fe322ac91ab240954f0073943dce42d9db2039e6a5605c",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 138.057143,
+        "sizeBytes": 2848818,
+        "sha256": "21fc1f85c67e2c268f3dfb1c68ded8febb2b92fd164225aec9a12e4f19786ab7",
+        "decode": "passed",
+        "samplePeakDBFS": -3.068,
+        "activeRMSDBFS": -21.842,
+        "integratedLUFS": "-18.23",
+        "truePeakDBTP": "-3.06"
+      },
+      "processing": {
+        "method": "two-pass loudnorm",
+        "targetLUFS": -18,
+        "ceilingDBTP": -2,
+        "measurementBefore": {
+          "input_i": "-17.55",
+          "input_tp": "-1.68",
+          "input_lra": "13.30",
+          "input_thresh": "-28.15",
+          "output_i": "-15.70",
+          "output_tp": "-2.00",
+          "output_lra": "8.10",
+          "output_thresh": "-25.81",
+          "normalization_type": "dynamic",
+          "target_offset": "-2.30"
+        }
+      },
+      "filter": "loudnorm=I=-18:TP=-2:LRA=11:measured_I=-17.55:measured_TP=-1.68:measured_LRA=13.30:measured_thresh=-28.15:offset=-2.30:linear=true",
+      "includedInZip": true
+    },
+    {
+      "file": "ending_hollow.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 48000,
+        "channels": 2,
+        "duration": 144.96,
+        "sizeBytes": 3481210,
+        "sha256": "58bfc8c1bd4d57816bf9aec81f9a64dea6307a22fdfdaaf9ea86a2a4d80c28f3",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 48000,
+        "channels": 2,
+        "duration": 144.96,
+        "sizeBytes": 2809052,
+        "sha256": "e67dfacb739b307eb0c231ddc5a396804c7ff4d2602a860f29d6bf8f06154cf6",
+        "decode": "passed",
+        "samplePeakDBFS": -6.839,
+        "activeRMSDBFS": -18.605,
+        "integratedLUFS": "-18.01",
+        "truePeakDBTP": "-6.84"
+      },
+      "processing": {
+        "method": "two-pass loudnorm",
+        "targetLUFS": -18,
+        "ceilingDBTP": -2,
+        "measurementBefore": {
+          "input_i": "-10.05",
+          "input_tp": "1.11",
+          "input_lra": "3.80",
+          "input_thresh": "-20.12",
+          "output_i": "-18.10",
+          "output_tp": "-6.92",
+          "output_lra": "3.70",
+          "output_thresh": "-28.17",
+          "normalization_type": "dynamic",
+          "target_offset": "0.10"
+        }
+      },
+      "filter": "loudnorm=I=-18:TP=-2:LRA=11:measured_I=-10.05:measured_TP=1.11:measured_LRA=3.80:measured_thresh=-20.12:offset=0.10:linear=true",
+      "includedInZip": true
+    },
+    {
+      "file": "ending_ideal.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 130.716735,
+        "sizeBytes": 5224176,
+        "sha256": "f9623ff41f4d066e32447c73936af9b32d5f5ede0461841eee3578fd50a7d0f5",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 130.716735,
+        "sizeBytes": 3083486,
+        "sha256": "b56d0abfcb2e311deb123a74f1b59614b62967bb0d954ecb12280e8d59351b06",
+        "decode": "passed",
+        "samplePeakDBFS": -6.197,
+        "activeRMSDBFS": -21.07,
+        "integratedLUFS": "-18.00",
+        "truePeakDBTP": "-6.16"
+      },
+      "processing": {
+        "method": "two-pass loudnorm",
+        "targetLUFS": -18,
+        "ceilingDBTP": -2,
+        "measurementBefore": {
+          "input_i": "-11.83",
+          "input_tp": "-0.14",
+          "input_lra": "6.40",
+          "input_thresh": "-22.12",
+          "output_i": "-16.04",
+          "output_tp": "-2.00",
+          "output_lra": "3.40",
+          "output_thresh": "-26.09",
+          "normalization_type": "dynamic",
+          "target_offset": "-1.96"
+        }
+      },
+      "filter": "loudnorm=I=-18:TP=-2:LRA=11:measured_I=-11.83:measured_TP=-0.14:measured_LRA=6.40:measured_thresh=-22.12:offset=-1.96:linear=true",
+      "includedInZip": true
+    },
+    {
+      "file": "ending_ruin.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 68.597551,
+        "sizeBytes": 1648028,
+        "sha256": "22053a4b9b0982aa8b6252f59501d0223500eeacff729288c05c634f768473af",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 68.597551,
+        "sizeBytes": 1469512,
+        "sha256": "9a408d61dbdc376ed2ac1ed987c82b13803027e5cad76ae45afbb7008cbc9a15",
+        "decode": "passed",
+        "samplePeakDBFS": -4.603,
+        "activeRMSDBFS": -20.351,
+        "integratedLUFS": "-18.00",
+        "truePeakDBTP": "-4.60"
+      },
+      "processing": {
+        "method": "two-pass loudnorm",
+        "targetLUFS": -18,
+        "ceilingDBTP": -2,
+        "measurementBefore": {
+          "input_i": "-13.80",
+          "input_tp": "-0.40",
+          "input_lra": "4.10",
+          "input_thresh": "-23.96",
+          "output_i": "-17.87",
+          "output_tp": "-4.22",
+          "output_lra": "4.10",
+          "output_thresh": "-27.98",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.13"
+        }
+      },
+      "filter": "loudnorm=I=-18:TP=-2:LRA=11:measured_I=-13.80:measured_TP=-0.40:measured_LRA=4.10:measured_thresh=-23.96:offset=-0.13:linear=true",
+      "includedInZip": true
+    },
+    {
+      "file": "news_close.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.317914,
+        "sizeBytes": 33226,
+        "sha256": "e3e2165d166466b51d69df248fb0840bf43ab49fe709eed74450e3cccb587ec3",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.317914,
+        "sizeBytes": 35111,
+        "sha256": "c2abab992d1cbd0082a5bad503d131ef74977cdd6ef7cb1d27e533a5034a5bad",
+        "decode": "passed",
+        "samplePeakDBFS": -4.591,
+        "activeRMSDBFS": -28.502,
+        "integratedLUFS": "-28.20",
+        "truePeakDBTP": "-2.11"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": 4.7472,
+        "codecOvershootCorrectionDB": -1.7400000000000002
+      },
+      "filter": "volume=4.747228dB,volume=-1.7400000000000002dB",
+      "includedInZip": true
+    },
+    {
+      "file": "news_open.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.63356,
+        "sizeBytes": 40750,
+        "sha256": "5d36bd9c7101a2feaf5776398ade22835e37e1d6ea3352697f9d95438815df4d",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.63356,
+        "sizeBytes": 46283,
+        "sha256": "e222b3601577c1db4ee1910def87087777fb9ff7e2081b3ddc309e6083871f0e",
+        "decode": "passed",
+        "samplePeakDBFS": -2.791,
+        "activeRMSDBFS": -23.166,
+        "integratedLUFS": "-23.45",
+        "truePeakDBTP": "-2.28"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": 5.5858
+      },
+      "filter": "volume=5.585843dB",
+      "includedInZip": true
+    },
+    {
+      "file": "poll_update.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.020317,
+        "sizeBytes": 4514,
+        "sha256": "869442f54214be902ec7437f79e400dc91c1bfd90d18a6dd2d5b7e41ffbf457b",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.020317,
+        "sizeBytes": 4507,
+        "sha256": "a51f5c39409885afd18480a4a355bddc658a408198049412522b96ac059a0d77",
+        "decode": "passed",
+        "samplePeakDBFS": -4.639,
+        "activeRMSDBFS": -20.105,
+        "integratedLUFS": "-inf",
+        "truePeakDBTP": "-2.46"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -3.356
+      },
+      "filter": "volume=-3.356026dB",
+      "includedInZip": true
+    },
+    {
+      "file": "proposal_open.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.928413,
+        "sizeBytes": 23822,
+        "sha256": "d0e6c7facffe9322bea6d359ae2bc1bbf79b9df373b3d6d7c012cfef8362c89d",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.928413,
+        "sizeBytes": 22378,
+        "sha256": "0bdfb25d0e0f42247fb981276006e477a4777886ef817473985f84f373846998",
+        "decode": "passed",
+        "samplePeakDBFS": -2.509,
+        "activeRMSDBFS": -27.59,
+        "integratedLUFS": "-25.57",
+        "truePeakDBTP": "-2.33"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": 3.9715
+      },
+      "filter": "volume=3.971483dB",
+      "includedInZip": true
+    },
+    {
+      "file": "result_reveal.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.016054,
+        "sizeBytes": 6246,
+        "sha256": "380eb7f9821d26b77a7f121b59d80925c87a966d7335898946c2cc6d67b1f087",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.016054,
+        "sizeBytes": 6996,
+        "sha256": "a1b98baec4dd91d3cdd9b83195e46f5c39ba9cfc7060f811f92020c1dbf6064a",
+        "decode": "passed",
+        "samplePeakDBFS": -2.499,
+        "activeRMSDBFS": -22.282,
+        "integratedLUFS": "-23.35",
+        "truePeakDBTP": "-2.15"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": 3.3857
+      },
+      "filter": "volume=3.385737dB",
+      "includedInZip": true
+    },
+    {
+      "file": "scandal_alert.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.533469,
+        "sizeBytes": 12256,
+        "sha256": "885b28175c7b511118bcffab95675b48bbac9005cf6514656ebdad979276b3ab",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 0.530567,
+        "sizeBytes": 13516,
+        "sha256": "434e39f67681321265ab31c210e4ea51205b93975b1ed5c86e830892b33dc1d2",
+        "decode": "passed",
+        "samplePeakDBFS": -3.093,
+        "activeRMSDBFS": -20.05,
+        "integratedLUFS": "-18.42",
+        "truePeakDBTP": "-2.69"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -2.4627
+      },
+      "filter": "volume=-2.462714dB",
+      "includedInZip": true
+    },
+    {
+      "file": "stamp.mp3",
+      "original": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.07102,
+        "sizeBytes": 27895,
+        "sha256": "b0c0ebc2be5bc6b0bdd0ac783b66f9df72ee374471b9434fdf2fc305eb4c4f2a",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "mp3 (mp3float)",
+        "sampleRate": 44100,
+        "channels": 2,
+        "duration": 1.07102,
+        "sizeBytes": 7595,
+        "sha256": "89c5bb5f8143152bd63935efbff86d045ebf906f3991d2de442f6311fbd378e7",
+        "decode": "passed",
+        "samplePeakDBFS": -7.485,
+        "activeRMSDBFS": -18.75,
+        "integratedLUFS": "-21.37",
+        "truePeakDBTP": "-7.48"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -5.519
+      },
+      "filter": "volume=-5.518963dB",
+      "includedInZip": true
+    },
+    {
+      "file": "ui_cancel.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.060975,
+        "sizeBytes": 6997,
+        "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.060975,
+        "sizeBytes": 5707,
+        "sha256": "006a58d0260d5dc626f19dfeed2bc2614e6fab79b145a93df0163a3b6067fe2e",
+        "decode": "passed",
+        "samplePeakDBFS": -2.523,
+        "activeRMSDBFS": -22.85,
+        "integratedLUFS": "-inf",
+        "truePeakDBTP": "-2.53"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -1.5444
+      },
+      "filter": "volume=-1.544372dB",
+      "includedInZip": true
+    },
+    {
+      "file": "ui_click.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.09712,
+        "sizeBytes": 4876,
+        "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.09712,
+        "sizeBytes": 4831,
+        "sha256": "ec68d25e582a0a657509e880ecd1c639f89c250f3e651e60413caacfcaada54f",
+        "decode": "passed",
+        "samplePeakDBFS": -2.473,
+        "activeRMSDBFS": -24.692,
+        "integratedLUFS": "-inf",
+        "truePeakDBTP": "-2.34"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -1.1465
+      },
+      "filter": "volume=-1.146499dB",
+      "includedInZip": true
+    },
+    {
+      "file": "ui_hover.ogg",
+      "original": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.044989,
+        "sizeBytes": 4497,
+        "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230",
+        "decode": "passed"
+      },
+      "processed": {
+        "codec": "vorbis",
+        "sampleRate": 44100,
+        "channels": 1,
+        "duration": 0.044989,
+        "sizeBytes": 4496,
+        "sha256": "a932921452ae468360a9fc710a2b8761799137f45934d3996a81099e62af0bbe",
+        "decode": "passed",
+        "samplePeakDBFS": -2.98,
+        "activeRMSDBFS": -23.836,
+        "integratedLUFS": "-inf",
+        "truePeakDBTP": "-1.91"
+      },
+      "processing": {
+        "method": "active 50ms RMS gain, excluding blocks below -45 dBFS; peak limited gain; no compression or trim",
+        "targetActiveRMSDBFS": -20,
+        "gainDB": -1.695,
+        "codecOvershootCorrectionDB": -0.6500000000000001
+      },
+      "filter": "volume=-1.695041dB,volume=-0.6500000000000001dB",
+      "includedInZip": true
+    }
+  ]
+}

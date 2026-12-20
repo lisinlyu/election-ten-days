@@ -1,0 +1,17 @@
+SE_preview.wav 時間索引（音效間隔 0.8 秒；原音量試聽）
+
+01. 0.00s — 一般按鈕（ui_click）
+02. 0.90s — 滑鼠移入（ui_hover）
+03. 1.74s — 取消／返回（ui_cancel）
+04. 2.60s — 選中卡牌（card_select）
+05. 4.00s — 放置卡牌（card_place）
+06. 5.49s — 發牌（card_draw）
+07. 7.01s — 打開提案（proposal_open）
+08. 8.73s — 蓋章（stamp）
+09. 10.60s — 打開新聞（news_open）
+10. 13.04s — 關閉新聞（news_close）
+11. 15.16s — 推進日期（day_next）
+12. 17.00s — 數值更新（poll_update）
+13. 17.82s — 無法選擇（card_disabled）
+14. 18.78s — 警告事件（scandal_alert）
+15. 20.11s — 揭曉結果（result_reveal）
