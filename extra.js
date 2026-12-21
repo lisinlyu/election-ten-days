@@ -9,14 +9,63 @@ c.save();c.translate(x,h);c.scale(k,k);let coat=[blue,'#805857',s,'#996636','#41
 b(-4,-21,8,8,skin);b(-5,-23,10,4,hair);b(-5,-21,3,6,hair);b(-5,-13,10,10,coat);b(-6,-12,3,7,coat);b(-6,-6,3,2,skin);b(4,-12,3,8,coat);b(-4,-3,3,5+walk,d);b(1,-3,3,5-walk,d);c.restore()}
 function cityView(level){img('window_'+level,33,32,278,214);}
 function dim(){b(0,0,1280,720,'#0e151ace')}
+
 function tutorial(i){
-main(false,false,true);dim()
-let [x,h,l,k,title,words]=[[366,36,546,228,'看聲勢','聲勢不等於選票，信任將於選後揭曉。'],[376,195,528,62,'留意風險','炎上可能損害聲勢與信任。民主品質會影響城市與結局。'],[32,406,1218,296,'每天簽核一份提案','依序看聲勢、炎上、民主三項效果，再決定出哪張牌。']][i]
-b(x-5,h-5,l+10,k+10,y);c.save();c.beginPath();c.rect(x,h,l,k);c.clip();main(false,false,true);c.restore()
-let top=i===2?110:328
-frame(265,top,750,212,n,y);txt('0'+(i+1)+' / 03',302,top+42,20,y);txt(title,443,top+41,26);txt(words,302,top+97,22)
-btn('略過',302,top+133,132,s);btn(i===2?'開始':'下一步',792,top+133,182)
+    main(false,false,true);
+    dim();
+
+    let [x,h,l,k,title,words] = [
+        [
+            366,36,546,228,
+            '聲勢不等於選票',
+            [
+                '選票由聲勢、隱藏信任及隨機因素共同決定。',
+                '選民信任占30%，將於選戰結束後揭曉。'
+            ]
+        ],
+        [
+            376,195,528,62,
+            '留意風險與民主品質',
+            [
+                '炎上可能損害聲勢與選民信任。',
+                '民主品質則會影響城市樣貌與最終結局。'
+            ]
+        ],
+        [
+            32,406,1218,296,
+            '每天簽核一份提案',
+            [
+                '每張卡牌皆有隱藏的信任增減效果。',
+                '除了公開數值，也要思考選民可能的觀感。'
+            ]
+        ]
+    ][i];
+
+    b(x-5,h-5,l+10,k+10,y);
+
+    c.save();
+    c.beginPath();
+    c.rect(x,h,l,k);
+    c.clip();
+    main(false,false,true);
+    c.restore();
+
+    let top = i===2 ? 110 : 328;
+
+    frame(265,top,750,212,n,y);
+
+    txt('0'+(i+1)+' / 03',302,top+42,20,y);
+    txt(title,443,top+41,26);
+
+    // 說明文字改為兩行
+    words.forEach((line,j)=>{
+        txt(line,302,top+82+j*30,22);
+    });
+
+    btn('略過',302,top+133,132,s);
+    btn(i===2?'開始':'下一步',792,top+133,182);
 }
+
 function flash(L){
 img('campaign_hq',0,0,1280,720);dim()
 for(let j=0;j<4;j++){let x=j<2?32:934,h=40+j%2*224;frame(x,h,314,174,'#e1e1d4',red);b(x+12,h+16,48,48,blue);b(x+23,h+24,24,24,m)
