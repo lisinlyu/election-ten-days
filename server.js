@@ -113,29 +113,49 @@ reason 必須是25至45個中文字的幕僚發言，
 不得包含任何遊戲術語。
 
 輸出格式：
-{"id": 牌的編號, "reason": "幕僚的發言"}
+{"id": 牌的編號, "reason": "幕僚的發言"}`
+
 
 function buildUserPrompt(s) {
-  
-const hand = s.hand.map(c =>
-    `編號${c.id}「${c.name}」：
-    聲勢變化 ${c.support}，
-    信任變化 ${c.trust}，
-    炎上風險變化 ${c.risk}，
-    民主品質變化 ${c.democracy}`
-).join('\n');
-const hist = (s.history || []).map(h => `第${h.day}天：A 出「${h.A}」，你出「${h.B}」`).join('\n') || '（無）';
-  return `今天是第 ${s.day} 天（共 10 天）。
-聲勢：你（B）${s.support.B} ／ 對手（A）${s.support.A}；己方信任 ${s.trust?.B ?? "未知"}
-炎上風險：你 ${s.risk.B} ／ 對手 ${s.risk.A}
-民主品質：${s.democracy}/100
-今日新聞：${s.event.title}（${s.event.effect}）
-過去出牌：
-${hist}
-你的手牌：
-${hand}
-請選一張。`;
+    const hand = s.hand.map(c =>
+        '編號' + c.id + '「' + c.name + '」：' +
+        '聲勢變化 ' + c.support + '，' +
+        '信任變化 ' + c.trust + '，' +
+        '炎上風險變化 ' + c.risk + '，' +
+        '民主品質變化 ' + c.democracy
+    ).join('\n');
+
+    const hist = (s.history || []).map(h =>
+        '第' + h.day + '天：A 出「' +
+        h.A + '」，B 出「' + h.B + '」'
+    ).join('\n') || '（無）';
+
+    return [
+        '今天是第 ' + s.day + ' 天，共10天。',
+        '',
+        '己方聲勢：' + s.support.B,
+        '對手聲勢：' + s.support.A,
+        '己方信任：' + (s.trust?.B ?? '未知'),
+        '己方炎上風險：' + s.risk.B,
+        '對手炎上風險：' + s.risk.A,
+        '民主品質：' + s.democracy,
+        '',
+        '今日新聞：',
+        s.event.title + '（' + s.event.effect + '）',
+        '',
+        '歷史紀錄：',
+        hist,
+        '',
+        '合法手牌：',
+        hand,
+        '',
+        '請根據當前情勢自主選擇一張合法卡牌。',
+        '幕僚發言應符合政策分析與社會情境。',
+        '發言不得包含遊戲術語或數值。',
+        '只輸出指定格式的JSON。'
+    ].join('\n');
 }
+
 
 // 從 AI 回覆中取出 {id, reason}；不合法就回傳 null
 function parseChoice(text, validIds) {
