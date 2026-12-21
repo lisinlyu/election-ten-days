@@ -318,6 +318,7 @@ chooseEnemyCard() {
 // 每日炎上風險自然消退
 ElectionGame.DECAY = 5;
 
+
 ElectionGame.values = [
     // 聲勢、炎上風險、民主品質
 
@@ -331,17 +332,18 @@ ElectionGame.values = [
     [8, 5, 0],
     [5, 0, 2],
 
-    // 攻擊牌
-    [6, 10, 1],
-    [10, 20, -8],
-    [12, 25, -10],
-    [14, 30, -13],
-    [15, 35, -16],
+    // 攻擊牌（V3 強化版）
+    [8, 10, 1],
+    [16, 20, -8],
+    [19, 25, -10],
+    [23, 30, -13],
+    [26, 35, -16],
 
     // 防禦牌
     [-2, -40, 2],
     [1, -30, 1],
     [2, -15, 3]
 ];
+
 ElectionGame.trustValues=[5,6,7,2,1,5,3,-3,-4,-6,-8,5,4,6];
 if(typeof module!=='undefined')module.exports=ElectionGame;
