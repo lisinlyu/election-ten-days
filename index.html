@@ -1159,7 +1159,7 @@ const eventInfo=[['假帳號遭停權','「網軍帶風向」今日停用'],['�
 // Ask the server (server.js) which card the AI opponent plays. Resolves to {id, reason} or null (null = use random).
 function askOpponent(){
  const choices=game.enemyChoices();
- const body={day:game.day,support:{A:game.momentum[0],B:game.momentum[1]},risk:{A:game.risk[0],B:game.risk[1]},democracy:game.democracy,trust:{B:game.trust[1]},
+ const body={day:game.day,support:{A:game.momentum[0],B:game.momentum[1]},risk:{A:game.risk[0],B:game.risk[1]},democracy:game.democracy,
   event:{title:eventInfo[game.event][0],effect:eventInfo[game.event][1]},
   
 hand: game.enemyChoices().map(id => {
@@ -1170,8 +1170,7 @@ hand: game.enemyChoices().map(id => {
         name: names[id],
         support,
         risk,
-        democracy,
-        trust: game.trustEffect(id)
+        democracy
     };
 }),
 history:game.history.map(h=>({day:h.day,A:names[h.id],B:names[h.enemy]}))};
