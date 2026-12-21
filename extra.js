@@ -98,31 +98,111 @@ function credits() {
 }
 
 function expressions(){
-wood();paper(64,48,1152,620);mid('候選人表情',640,99,30,ink)
-for(let i=0;i<5;i++){let x=106+216*i;mid(['平靜','微笑','緊張','憤怒','沮喪'][i],x+100,163,22,ink);for(let j=0;j<2;j++){b(x,193+j*226,200,214,j?'#d1c7d4':'#c6d8cd');c.save();c.beginPath();c.rect(x,193+j*226,200,214);c.clip();person(j,x-28,179+j*226,4,i);c.restore()}}}
+    wood();
+    paper(64,48,1152,620);
+    mid('候選人表情',640,99,30,ink)
+    for(let i=0;i<5;i++){
+        let x=106+216*i;
+        mid(['平靜','微笑','緊張','憤怒','沮喪'][i],x+100,163,22,ink);
+        for(let j=0;j<2;j++){
+            b(x,193+j*226,200,214,j?'#d1c7d4':'#c6d8cd');
+            c.save();c.beginPath();
+            c.rect(x,193+j*226,200,214);
+            c.clip();
+            person(j,x-28,179+j*226,4,i);
+            c.restore()
+        }
+    }
+}
+
 function pauseView(){
-dim();frame(395,101,490,518,n,y);mid('暫停',640,164,34);txt('音量',455,227,21,m);b(530,219,216,16,d);b(530,219,Math.round(216*volume),16,t);b(525+Math.round(volume*216),211,10,32,w);txt(Math.round(volume*100),826,227,21,w,'right')
-;['繼續','重新開始','回到首頁'].forEach((q,j)=>btn(q,468,286+88*j,344,j?s:y))}
+    dim();
+    frame(395,101,490,518,n,y);
+    mid('暫停',640,164,34);
+    txt('音量',455,227,21,m);
+    b(530,219,216,16,d);
+    b(530,219,Math.round(216*volume),16,t);
+    b(525+Math.round(volume*216),211,10,32,w);
+    txt(Math.round(volume*100),826,227,21,w,'right');
+    ['繼續','重新開始','回到首頁'].forEach((q,j)=>btn(q,468,286+88*j,344,j?s:y))
+}
+
 let audioCtx,volume=.45
 function tone(f=520){
-try{audioCtx??=new AudioContext();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.14*volume;g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.13);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.14)}catch{}}
+    try{
+        audioCtx??=new AudioContext();
+        let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+        o.type='triangle';
+        o.frequency.value=f;
+        g.gain.value=.14*volume;
+        g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.13);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime+.14)
+    }
+    catch{}
+}
+
 function buttons(){
-wood();paper(164,124,952,472);mid('操作狀態',640,198,30,ink)
-;['一般','游標移入','按下','停用'].forEach((tag,i)=>{let x=208+222*i;mid(tag,x+96,296,22,ink);buttonArt('簽核',x,354,192,y,i)})
-mid('已選取的提案會上移，並顯示金色外框。',640,508,20,s)}
+    wood();
+    paper(164,124,952,472);
+    mid('操作狀態',640,198,30,ink);
+    ['一般','游標移入','按下','停用'].forEach((tag,i)=>{
+        let x=208+222*i;
+        mid(tag,x+96,296,22,ink);
+        buttonArt('簽核',x,354,192,y,i)
+    })
+    mid('已選取的提案會上移，並顯示金色外框。',640,508,20,s)  
+}
+
 function buttonArt(v,x,h,l,f,state){
-if(state===2){x+=4;h+=5}
-let bg=state===3?'#777b71':state===2?'#cb8737':state===1?'#ffe59a':f
-frame(x,h,l,50,bg,state===3?'#999b90':state===1?y:f===s?m:w);mid(v,x+l/2,h+24,20,state===3?'#c5c6be':bg===s?w:d)}
+    if(state===2){x+=4;h+=5}
+    let bg=state===3?'#777b71':state===2?'#cb8737':state===1?'#ffe59a':f
+    frame(x,h,l,50,bg,state===3?'#999b90':state===1?y:f===s?m:w);
+    mid(v,x+l/2,h+24,20,state===3?'#c5c6be':bg===s?w:d)
+}
+
 function fly(L){
-main(false);let z=ease(L/.65)
-dim();c.save();c.translate(Math.round(152+488*z),Math.round(554-194*z-138*Math.sin(z*Math.PI)));c.rotate(.12*Math.sin(z*Math.PI));c.scale(1+.35*z,1+.35*z);card(game.selected,-112,-134,true);c.restore()
-if(L>.78){c.save();c.translate(713,446);let f=1.12+1.5*(1-ease((L-.78)/.2));c.scale(f,f);stamp('核　准',0,0,red);c.restore()}
-if(L>=1.35)btn('查看結果',533,594,214)}
+    main(false);
+    let z=ease(L/.65)
+    dim();
+    c.save();
+    c.translate(Math.round(152+488*z),Math.round(554-194*z-138*Math.sin(z*Math.PI)));
+    c.rotate(.12*Math.sin(z*Math.PI));
+    c.scale(1+.35*z,1+.35*z);
+    card(game.selected,-112,-134,true);
+    c.restore()
+    if(L>.78){
+        c.save();
+        c.translate(713,446);
+        let f=1.12+1.5*(1-ease((L-.78)/.2));
+        c.scale(f,f);
+        stamp('核　准',0,0,red);
+        c.restore()
+    }
+    if(L>=1.35)btn('查看結果',533,594,214)
+}
+
 function warning(L){
-main(false);let q=ease(L/1.6),vote=53-5*q
-b(514,77,254,83,'#20332f');mid(Math.round(vote),576,99,38,t,true);mid(game.momentum[1],704,99,38,p,true)
-for(let j=0;j<2;j++){let x=516+j*126;b(x,128,122,18,s);b(x,128,Math.round(1.22*(j?game.momentum[1]:vote)),18,j?p:t)}
-b(382,200,130,58,'#20332f');txt('炎上',387,212,18,w);txt(Math.round(63+30*q),500,212,20,r,'right',true);b(387,232,114,12,s);b(387,232,Math.round((63+30*q)*1.14),12,L<2&&L%.65<.33?y:r)
-person(0,380,39,2,2);badge(416,172)
-b(0,335,1280,67,red);mid('炎上警報　　未查證的消息正在擴散',640,366,24,w);btn('查看速報',1030,341,208)}
+    main(false);
+    let q=ease(L/1.6),vote=53-5*q
+    b(514,77,254,83,'#20332f');
+    mid(Math.round(vote),576,99,38,t,true);
+    mid(game.momentum[1],704,99,38,p,true)
+    for(let j=0;j<2;j++){
+        let x=516+j*126;
+        b(x,128,122,18,s);
+        b(x,128,Math.round(1.22*(j?game.momentum[1]:vote)),18,j?p:t)
+    }
+    b(382,200,130,58,'#20332f');
+    txt('炎上',387,212,18,w);
+    txt(Math.round(63+30*q),500,212,20,r,'right',true);
+    b(387,232,114,12,s);
+    b(387,232,Math.round((63+30*q)*1.14),12,L<2&&L%.65<.33?y:r)
+    person(0,380,39,2,2);
+    badge(416,172)
+    b(0,335,1280,67,red);
+    mid('炎上警報　　未查證的消息正在擴散',640,366,24,w);
+    btn('查看速報',1030,341,208)
+}

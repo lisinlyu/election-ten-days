@@ -1,6 +1,16 @@
 // Pure game rules; usable in browser and Node.js tests.
 class ElectionGame {
-  constructor(random = Math.random) { this.random=random; this.day=1; this.momentum=[50,50]; this.trust=[50,50]; this.finalVotes=null; this.risk=[0,0]; this.democracy=100; this.history=[]; this.startDay(); }
+  constructor(random = Math.random) { 
+    this.random=random; 
+    this.day=1; 
+    this.momentum=[50,50]; 
+    this.trust=[50,50]; 
+    this.finalVotes=null; 
+    this.risk=[0,0]; 
+    this.democracy=100; 
+    this.history=[]; 
+    this.startDay(); 
+    }
   bound(v){return Math.max(0,Math.min(100,v));}
   crisisLevel(risk) {
     if(risk <= 0) {
@@ -24,11 +34,32 @@ class ElectionGame {
     }
 
     return {level:5, name:'全面信任危機', momentum:15, trust:20};
-}
-  draw(){const pool=Array.from({length:14},(_,i)=>i); return Array.from({length:5},()=>pool.splice(Math.floor(this.random()*pool.length),1)[0]);}
-  startDay(){const prev=this.event; let e; do{e=Math.floor(this.random()*4);}while(e===prev); this.event=e; this.hand=this.draw(); this.enemyHand=this.draw(); this.selected=null; this.settled=false;}
-  effect(id){let [support,risk,democracy]=ElectionGame.values[id]; if(this.event===0&&id===8)return [0,0,0]; if(this.event===1&&id===6)support*=2; if(this.event===2&&id>=8&&id<=10)risk+=10; if(this.event===3&&id>=6&&id<=10)support=Math.round(support/2); return [support,risk,democracy];}
-  enemyChoices(){return this.enemyHand.filter(i=>!(this.event===0&&i===8));}
+  }
+  draw(){
+    const pool=Array.from({length:14},(_,i)=>i); 
+    return Array.from({length:5},()=>pool.splice(Math.floor(this.random()*pool.length),1)[0]);
+  }
+  startDay(){
+    const prev=this.event; 
+    let e; 
+    do{e=Math.floor(this.random()*4);}while(e===prev); 
+    this.event=e; 
+    this.hand=this.draw(); 
+    this.enemyHand=this.draw(); 
+    this.selected=null; 
+    this.settled=false;
+  }
+  effect(id){
+    let [support,risk,democracy]=ElectionGame.values[id]; 
+    if(this.event===0&&id===8)return [0,0,0]; 
+    if(this.event===1&&id===6)support*=2; 
+    if(this.event===2&&id>=8&&id<=10)risk+=10; 
+    if(this.event===3&&id>=6&&id<=10)support=Math.round(support/2); 
+    return [support,risk,democracy];
+  }
+  enemyChoices(){
+    return this.enemyHand.filter(i=>!(this.event===0&&i===8));
+  }
   
 // 評估單張卡牌的策略價值
 evaluateCard(id, player = 1) {

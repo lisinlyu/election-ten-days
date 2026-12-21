@@ -11,12 +11,11 @@ function askOpponent(){
  const body={day:game.day,support:{A:game.momentum[0],B:game.momentum[1]},risk:{A:game.risk[0],B:game.risk[1]},democracy:game.democracy,trust:{B:game.trust[1]},
   event:{title:eventInfo[game.event][0],effect:eventInfo[game.event][1]},
   
-hand: game.rankEnemyCards().map(evaluation => {
-
+hand: game.enemyChoices()
+    .map(id => game.evaluateCard(id, 1))
+    .map(evaluation => {
     const id = evaluation.id;
-
     const [support, risk, democracy] = game.effect(id);
-
     return {
         id,
         name: names[id],
