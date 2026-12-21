@@ -56,20 +56,174 @@ b(204,580,872,24,p);b(204,580,Math.round(aPct*8.72),24,t);b(638,576,4,32,w)
 mid(Math.floor(u*100)+'% 已開票',640,622,18,m)
 if(u===1){c.save();c.translate(557,221);let sc=1.25+1.8*(1-ease((L-5)/.3));c.scale(sc,sc);b(-72,-32,144,64,w);stamp(game.finalVotes[0]>50?'當　選':'落　選',0,0,red);c.restore();btn('看結局',548,337,184)}
 }
-function report(k){
-wood();paper(48,32,1184,650)
-let lost=k>=2,low=k%2,series=game.history.map(v=>v.momentum[0]),dem=game.history.map(v=>v.democracy)
-txt('十日競選紀錄',90,90,36,ink);txt(['理想的勝利','空洞的勝利','有尊嚴的失敗','兩敗俱傷'][k],1184,90,24,ink,'right');b(90,130,1100,4,ink)
-let plot=(x,h,v,color,tag,base,unit,step)=>{
-txt(tag,x,h-50,22,color);txt(v[9]+unit,x+560,h-50,26,color,'right',true)
-for(let j=0;j<3;j++){b(x+38,h+j*54,524,2,'#b5b8ac');txt(base+(2-j)*step,x,h+j*54,15,ink)}
-let py=i=>h+108-(v[i]-base)*54/step
-for(let i=0;i<10;i++){let u=x+42+i*57;if(i)stroke(u-57,Math.round(py(i-1)),u,Math.round(py(i)),color,4);b(u-4,Math.round(py(i))-4,12,12,color);mid(i+1,u,h+134,16,ink)}
+
+function report(k) {
+    wood();
+    paper(48, 32, 1184, 650);
+
+    // 讀取雙方每日紀錄，加入選戰初始值
+    const history = game.history;
+
+    const momentumA = [50, ...history.map(v => v.momentum[0])];
+    const momentumB = [50, ...history.map(v => v.momentum[1])];
+
+    const trustA = [50, ...history.map(v => v.trust[0])];
+    const trustB = [50, ...history.map(v => v.trust[1])];
+
+    const dem = [100, ...history.map(v => v.democracy)];
+
+    // 圖表配色
+    const colorA = '#266e70';
+    const colorB = '#816b87';
+    const colorD = '#82512f';
+
+    // 標題與結局
+    txt('十日競選紀錄', 90, 90, 36, ink);
+
+    txt(
+        ['理想的勝利', '空洞的勝利',
+         '有尊嚴的失敗', '兩敗俱傷'][k],
+        1184, 90, 24, ink, 'right'
+    );
+
+    b(90, 130, 1100, 4, ink);
+
+    // 雙方圖例
+    b(90, 148, 24, 6, colorA);
+    txt('玩家 A', 124, 151, 18, colorA);
+
+    b(240, 148, 24, 6, colorB);
+    txt('對手 B', 274, 151, 18, colorB);
+
+    // 共用折線圖函式
+    function plot(x, y, title, dataA, dataB,
+                  firstColor, secondColor) {
+
+        const left = x + 42;
+        const top = y + 28;
+        const width = 520;
+        const height = 92;
+        const step = width / 10;
+
+        txt(title, x, y, 22, ink);
+
+        // 顯示最終數值
+        txt(
+            dataA[dataA.length - 1],
+            x + 470, y, 20,
+            firstColor, 'right', true
+        );
+
+        if (dataB) {
+            txt(
+                dataB[dataB.length - 1],
+                x + 560, y, 20,
+                secondColor, 'right', true
+            );
+        }
+
+        // 0、50、100刻度
+        [100, 50, 0].forEach(value => {
+            const yy = top + height -
+                       value / 100 * height;
+
+            b(left, yy, width, 1, '#b5b8ac');
+            txt(value, x, yy, 14, ink);
+        });
+
+        // 繪製折線
+        function drawLine(data, color) {
+            data.forEach((value, i) => {
+                const px = left + i * step;
+                const py = top + height -
+                           value / 100 * height;
+
+                if (i > 0) {
+                    const prevX = left + (i - 1) * step;
+                    const prevY = top + height -
+                        data[i - 1] / 100 * height;
+
+                    stroke(
+                        Math.round(prevX),
+                        Math.round(prevY),
+                        Math.round(px),
+                        Math.round(py),
+                        color, 3
+                    );
+                }
+
+                b(
+                    Math.round(px) - 3,
+                    Math.round(py) - 3,
+                    6, 6, color
+                );
+            });
+        }
+
+        drawLine(dataA, firstColor);
+
+        if (dataB) {
+            drawLine(dataB, secondColor);
+        }
+
+        // 日期刻度：第0天代表初始值
+        for (let i = 0; i <= 10; i++) {
+            mid(
+                i,
+                left + i * step,
+                top + height + 16,
+                14, ink
+            );
+        }
+    }
+
+    // 左側三張圖表
+    plot(
+        90, 180, '選舉聲勢',
+        momentumA, momentumB,
+        colorA, colorB
+    );
+
+    plot(
+        90, 340, '選民信任',
+        trustA, trustB,
+        colorA, colorB
+    );
+
+    plot(
+        90, 500, '民主品質',
+        dem, null,
+        colorD, null
+    );
+
+    // 右側雙方競選紀錄
+    b(695, 163, 2, 425, '#a2a597');
+
+    txt('日期', 735, 173, 16, ink);
+    txt('玩家 A 提案', 790, 173, 18, colorA);
+    txt('對手 B 提案', 990, 173, 18, colorB);
+
+    history.forEach((v, i) => {
+        const yy = 212 + i * 36;
+
+        if (i % 2 === 0) {
+            b(725, yy - 16, 465, 34, '#dddcd0');
+        }
+
+        txt(
+            String(i + 1).padStart(2, '0'),
+            735, yy, 16, ink, 'left', true
+        );
+
+        txt(names[v.id], 790, yy, 17, colorA);
+        txt(names[v.enemy], 990, yy, 17, colorB);
+    });
+
+    // 保留原本按鈕位置
+    btn('返回結局', 808, 602, 167, s);
+    btn('製作名單', 994, 602, 185);
 }
-plot(90,214,series,'#266e70','聲勢（綠）／信任（紫）',0,'',50);let trust=game.history.map(v=>v.trust[0]);for(let i=0;i<10;i++){let x=132+i*57,yy=322-trust[i]*1.08;if(i)stroke(x-57,322-trust[i-1]*1.08,x,yy,'#816b87',3);b(x-3,yy-3,6,6,'#816b87');}plot(90,459,dem,'#82512f','民主品質',0,'',50)
-b(695,163,2,445,'#a2a597');txt('日期',744,173,18,s);txt('簽核提案',845,173,18,s);txt('聲勢 / 信任',1060,173,18,s)
-;game.history.map(v=>v.id).forEach((v,i)=>{let j=212+i*36;if(i%2===0)b(730,j-16,454,34,'#dddcd0');txt(String(i+1).padStart(2,'0'),750,j,18,ink,'left',true);txt(names[v],845,j,19,ink);txt(series[i]+' / '+game.history[i].trust[0],1060,j,18,ink,'left',true)})
-btn('返回結局',808,602,167,s);btn('製作名單',994,602,185)}
+
 
 function credits() {
     img('election_city_night',0,0,1280,720);

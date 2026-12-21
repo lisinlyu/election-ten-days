@@ -220,7 +220,7 @@ let html=`<!doctype html><html lang=zh-Hant><meta charset=utf-8><title>選前十
     <p>隨機因素：10%</p>
 
     <p>聲勢較高不代表一定能贏得選舉。
-        最終民主品質是否達到 60 點，
+        最終民主品質是否達到 75 點，
         也將影響遊戲結局。</p>
 
     <p class="helpSlogan">

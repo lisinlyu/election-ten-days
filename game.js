@@ -308,10 +308,40 @@ chooseEnemyCard() {
         Math.round((100-a)*10)/10
     ];
     }
-    ending(){const v=this.calculateVotes();return v?(v[0]>v[1]?0:2)+(this.democracy>=60?0:1):null;}
+    ending(){
+    const v = this.calculateVotes();
+    return v
+        ? (v[0]>v[1]?0:2)+(this.democracy>=75?0:1)
+        : null;
+    }
 }
 // 每日炎上風險自然消退
 ElectionGame.DECAY = 5;
-ElectionGame.values=[[3,0,2],[4,0,2],[3,0,3],[9,5,0],[8,5,0],[5,0,3],[6,10,1],[10,20,-6],[12,25,-8],[14,30,-10],[15,35,-12],[-2,-40,3],[1,-30,2],[2,-15,5]];
+
+ElectionGame.values = [
+    // 聲勢、炎上風險、民主品質
+
+    // 政策牌
+    [3, 0, 1],
+    [4, 0, 1],
+    [3, 0, 2],
+
+    // 宣傳牌
+    [9, 5, 0],
+    [8, 5, 0],
+    [5, 0, 2],
+
+    // 攻擊牌
+    [6, 10, 1],
+    [10, 20, -8],
+    [12, 25, -10],
+    [14, 30, -13],
+    [15, 35, -16],
+
+    // 防禦牌
+    [-2, -40, 2],
+    [1, -30, 1],
+    [2, -15, 3]
+];
 ElectionGame.trustValues=[5,6,7,2,1,5,3,-3,-4,-6,-8,5,4,6];
 if(typeof module!=='undefined')module.exports=ElectionGame;
